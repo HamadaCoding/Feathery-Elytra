@@ -10,9 +10,8 @@
     }
   },
   "pattern": [
-    "F F",
-    "S S",
-    "F F"
+    "FSF",
+    "FSF"
   ],
   "result": {
     "count": 1,

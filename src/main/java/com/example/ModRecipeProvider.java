@@ -27,11 +27,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             @Override
             public void generate() {
                 ShapedRecipeJsonBuilder.create(registries.getOrThrow(RegistryKeys.ITEM), RecipeCategory.COMBAT, ModItems.FEATHERY_ELYTRA)
-                        .pattern("F F")
-                        .pattern("W W")
-                        .pattern("F F")
+                        .pattern("FSF")
+                        .pattern("FSF")
                         .input('F', Items.FEATHER)
-                        .input('W', Items.STICK)
+                        .input('S', Items.STICK)
                         .criterion("has_feather", this.conditionsFromItem(Items.FEATHER))
                         .offerTo(exporter);
             }
