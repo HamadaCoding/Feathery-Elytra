@@ -2,12 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "F": "minecraft:feather",
-    "W": "minecraft:stick"
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
   "pattern": [
     "F F",
-    "W W",
+    "S S",
     "F F"
   ],
   "result": {
