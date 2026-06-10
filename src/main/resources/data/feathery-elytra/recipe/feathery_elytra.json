@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "minecraft:feather",
+    "W": "minecraft:stick"
+  },
+  "pattern": [
+    "F F",
+    "W W",
+    "F F"
+  ],
+  "result": {
+    "count": 1,
+    "id": "feathery-elytra:feathery_elytra"
+  }
+}
