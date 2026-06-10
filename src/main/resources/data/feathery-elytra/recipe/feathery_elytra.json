@@ -6,15 +6,11 @@
     "FSF"
   ],
   "key": {
-    "F": {
-      "item": "minecraft:feather"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "F": "minecraft:feather",
+    "S": "minecraft:stick"
   },
   "result": {
-    "count": 1,
-    "id": "feathery-elytra:feathery_elytra"
+    "id": "feathery-elytra:feathery_elytra",
+    "count": 1
   }
 }
