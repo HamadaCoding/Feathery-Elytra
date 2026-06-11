@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LivingEntity.class)
 public class ElytraSpeedMixin {
-    private static final double FEATHERY_ELYTRA_HORIZONTAL_SPEED_MULTIPLIER = 0.75D;
+    private static final double FEATHERY_ELYTRA_MAX_HORIZONTAL_SPEED = 0.5D; // 30 blocks per second
 
     @Inject(method = "travel", at = @At("TAIL"))
     private void slowDownElytra(Vec3d movementInput, CallbackInfo ci) {
@@ -23,7 +23,12 @@ public class ElytraSpeedMixin {
 
             if (chestStack.isOf(ModItems.FEATHERY_ELYTRA)) {
                 Vec3d velocity = entity.getVelocity();
-                entity.setVelocity(velocity.multiply(FEATHERY_ELYTRA_HORIZONTAL_SPEED_MULTIPLIER, 1.0D, FEATHERY_ELYTRA_HORIZONTAL_SPEED_MULTIPLIER));
+                double horizontalSpeed = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
+
+                if (horizontalSpeed > FEATHERY_ELYTRA_MAX_HORIZONTAL_SPEED) {
+                    double scale = FEATHERY_ELYTRA_MAX_HORIZONTAL_SPEED / horizontalSpeed;
+                    entity.setVelocity(velocity.x * scale, velocity.y, velocity.z * scale);
+                }
             }
         }
     }
