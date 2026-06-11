@@ -48,18 +48,19 @@ public class ModItems {
         .component(DataComponentTypes.FIREWORKS, new FireworksComponent(
             5,
             java.util.List.of(
-                    new FireworkExplosionComponent(
-                            FireworkExplosionComponent.Type.BURST,
-                            it.unimi.dsi.fastutil.ints.IntList.of(16711680, 16755200),
-                            it.unimi.dsi.fastutil.ints.IntList.of(16777215),
-                            true,
-                            true
-                    )
+                new FireworkExplosionComponent(
+                    FireworkExplosionComponent.Type.BURST,
+                    it.unimi.dsi.fastutil.ints.IntList.of(16711680, 16755200),
+                    it.unimi.dsi.fastutil.ints.IntList.of(16777215),
+                    true,
+                    true
+                )
             )
         ))
             .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "charged_firework_rocket")))
         )
     );
+
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of(FeatheryElytra.MOD_ID, name), item);
     }
