@@ -1,0 +1,37 @@
+{
+  "parent": "feathery-elytra:root",
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:feathery_elytra"
+    },
+    "title": {
+      "text": "A Flying Chicken?!"
+    },
+    "description": {
+      "text": "Congrats You've Obtained Feathery Elytra, BEWARE IT CAN BREAK AT ANY MOMMENT!"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "feathery-elytra:feathery_elytra"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_item"
+    ]
+  ]
+}

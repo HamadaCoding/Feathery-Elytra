@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:feathery_elytra"
+    },
+    "title": {
+      "text": "Mod Advancements"
+    },
+    "description": {
+      "text": "Try To Get Them All Done!"
+    },
+    "background": "minecraft:gui/advancements/backgrounds/adventure",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}
