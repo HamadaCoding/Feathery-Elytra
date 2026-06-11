@@ -27,7 +27,7 @@ public class ChargedFireworkGliderMixin {
             return;
         }
 
-        if (world instanceof ServerWorld serverWorld) {
+        if (world instanceof ServerWorld serverWorld ) {
             if (user.detachAllHeldLeashes(null)) {
                 world.playSoundFromEntity(null, user, SoundEvents.ITEM_LEAD_BREAK, SoundCategory.NEUTRAL, 1.0F, 1.0F);
             }
