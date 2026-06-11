@@ -17,5 +17,6 @@ public class ModModelProvider extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerator itemModelGenerator) {
         itemModelGenerator.register(ModItems.FEATHERY_ELYTRA, Models.GENERATED);
+        itemModelGenerator.register(ModItems.CHARGED_FIREWORK_ROCKET, Models.GENERATED);
     }
 }

@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.data.recipe.RecipeExporter;
 import net.minecraft.data.recipe.RecipeGenerator;
 import net.minecraft.data.recipe.ShapedRecipeJsonBuilder;
+import net.minecraft.data.recipe.ShapelessRecipeJsonBuilder;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.RegistryKeys;
@@ -30,6 +31,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .input('F', Items.FEATHER)
                         .input('S', Items.STICK)
                         .criterion("has_feather", this.conditionsFromItem(Items.FEATHER))
+                        .offerTo(exporter);
+
+                ShapelessRecipeJsonBuilder.create(registries.getOrThrow(RegistryKeys.ITEM), RecipeCategory.MISC, ModItems.CHARGED_FIREWORK_ROCKET)
+                        .input(Items.FIREWORK_ROCKET)
+                        .input(Items.REDSTONE)
+                        .input(Items.GLOWSTONE_DUST)
+                        .criterion("has_firework_rocket", this.conditionsFromItem(Items.FIREWORK_ROCKET))
                         .offerTo(exporter);
             }
         };

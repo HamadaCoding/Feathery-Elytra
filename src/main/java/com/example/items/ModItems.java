@@ -5,6 +5,8 @@ import com.example.ModItemTags;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.EquippableComponent;
+import net.minecraft.component.type.FireworkExplosionComponent;
+import net.minecraft.component.type.FireworksComponent;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
@@ -40,6 +42,24 @@ public class ModItems {
         )
     );
 
+    public static final Item CHARGED_FIREWORK_ROCKET = registerItem("charged_firework_rocket",
+        new Item(new Item.Settings()
+        .maxCount(64)
+        .component(DataComponentTypes.FIREWORKS, new FireworksComponent(
+            5,
+            java.util.List.of(
+                    new FireworkExplosionComponent(
+                            FireworkExplosionComponent.Type.BURST,
+                            it.unimi.dsi.fastutil.ints.IntList.of(16711680, 16755200),
+                            it.unimi.dsi.fastutil.ints.IntList.of(16777215),
+                            true,
+                            true
+                    )
+            )
+        ))
+            .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "charged_firework_rocket")))
+        )
+    );
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of(FeatheryElytra.MOD_ID, name), item);
     }
@@ -47,6 +67,7 @@ public class ModItems {
     public static void registerModItems() {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> {
             entries.add(FEATHERY_ELYTRA);
+            entries.add(CHARGED_FIREWORK_ROCKET);
         });
     }
 }
