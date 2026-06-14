@@ -5,11 +5,11 @@ import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -20,6 +20,7 @@ public abstract class ElytraSpeedMixin {
     @Shadow
     public abstract boolean damage(ServerWorld world, DamageSource source, float amount);
 
+    @Unique
     private static final double FEATHERY_ELYTRA_MAX_HORIZONTAL_SPEED = 0.5D; // 30 blocks per second
 
     @Inject(method = "travel", at = @At("TAIL"))
