@@ -39,6 +39,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .input(Items.GLOWSTONE_DUST)
                         .criterion("has_firework_rocket", this.conditionsFromItem(Items.FIREWORK_ROCKET))
                         .offerTo(exporter);
+
+                ShapedRecipeJsonBuilder.create(registries.getOrThrow(RegistryKeys.ITEM), RecipeCategory.COMBAT, ModItems.ADVANCED_FEATHERY_ELYTRA)
+                        .pattern("EBE")
+                        .pattern("EBE")
+                        .input('E', ModItems.END_FEATHER)
+                        .input('B', Items.BREEZE_ROD)
+                        .criterion("has_end_feather", this.conditionsFromItem(ModItems.END_FEATHER))
+                        .offerTo(exporter);
             }
         };
     }

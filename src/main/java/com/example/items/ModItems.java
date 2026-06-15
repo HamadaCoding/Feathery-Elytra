@@ -27,6 +27,27 @@ public class ModItems {
         Identifier.of(FeatheryElytra.MOD_ID, "feathery_elytra")
     );
 
+    public static final RegistryKey<EquipmentAsset> ADVANCED_FEATHERY_ELYTRA_ASSET_KEY = RegistryKey.of(
+        EquipmentAssetKeys.REGISTRY_KEY,
+        Identifier.of(FeatheryElytra.MOD_ID, "advanced_feathery_elytra")
+    );
+
+    public static final Item ADVANCED_FEATHERY_ELYTRA = registerItem("advanced_feathery_elytra",
+        new Item(new Item.Settings()
+            .maxCount(1)
+            .maxDamage(1000)
+            .component(DataComponentTypes.EQUIPPABLE, EquippableComponent.builder(EquipmentSlot.CHEST)
+                .equipSound(SoundEvents.ITEM_ARMOR_EQUIP_ELYTRA)
+                .model(ADVANCED_FEATHERY_ELYTRA_ASSET_KEY)
+                .damageOnHurt(false)
+                .build()
+            )
+            .component(DataComponentTypes.GLIDER, Unit.INSTANCE)
+            .repairable(ModItemTags.ADVANCED_ELYTRA_REPAIRABLE)
+            .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "advanced_feathery_elytra")))
+        )
+    );
+
     public static final Item FEATHERY_ELYTRA = registerItem("feathery_elytra",
         new Item(new Item.Settings()
             .maxCount(1)
@@ -35,7 +56,8 @@ public class ModItems {
                 .equipSound(SoundEvents.ITEM_ARMOR_EQUIP_ELYTRA)
                 .model(FEATHERY_ELYTRA_ASSET_KEY)
                 .damageOnHurt(false)
-                .build())
+                .build()
+            )
             .component(DataComponentTypes.GLIDER, Unit.INSTANCE)
             .repairable(ModItemTags.ELYTRA_REPAIRABLE)
             .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "feathery_elytra")))
@@ -61,14 +83,23 @@ public class ModItems {
         )
     );
 
+    public static final Item END_FEATHER = registerItem("end_feather",
+        new Item(new Item.Settings()
+            .maxCount(64)
+            .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "end_feather")))
+        )
+    );
+
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of(FeatheryElytra.MOD_ID, name), item);
     }
 
     public static void registerModItems() {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> {
+            entries.add(ADVANCED_FEATHERY_ELYTRA);
             entries.add(FEATHERY_ELYTRA);
             entries.add(CHARGED_FIREWORK_ROCKET);
+            entries.add(END_FEATHER);
         });
     }
 }

@@ -31,6 +31,22 @@ public class ChargedFireworkGliderMixin {
             return;
         }
 
+        Vec3d cameraPos = user.getCameraPosVec(1.0F);
+        Vec3d rotation = user.getRotationVec(1.0F);
+        Vec3d endPos = cameraPos.add(rotation.x * 5.0, rotation.y * 5.0, rotation.z * 5.0);
+
+        BlockHitResult blockHitResult = world.raycast(new RaycastContext(
+            cameraPos, endPos,
+            RaycastContext.ShapeType.OUTLINE,
+            RaycastContext.FluidHandling.NONE,
+            user
+        ));
+
+        if (blockHitResult.getType() != HitResult.Type.BLOCK) {
+            cir.setReturnValue(ActionResult.PASS);
+            return;
+        }
+
         if (world instanceof ServerWorld serverWorld) {
             if (user.isGliding()) {
                 if (user.detachAllHeldLeashes(null)) {
@@ -39,22 +55,6 @@ public class ChargedFireworkGliderMixin {
                 ProjectileEntity.spawn(new FireworkRocketEntity(world, itemStack, user), serverWorld, itemStack);
             }
             else {
-                Vec3d cameraPos = user.getCameraPosVec(1.0F);
-                Vec3d rotation = user.getRotationVec(1.0F);
-                Vec3d endPos = cameraPos.add(rotation.x * 5.0, rotation.y * 5.0, rotation.z * 5.0);
-
-                BlockHitResult blockHitResult = world.raycast(new RaycastContext(
-                        cameraPos, endPos,
-                        RaycastContext.ShapeType.OUTLINE,
-                        RaycastContext.FluidHandling.NONE,
-                        user
-                ));
-
-                if (blockHitResult.getType() != HitResult.Type.BLOCK) {
-                    cir.setReturnValue(ActionResult.PASS);
-                    return;
-                }
-
                 Vec3d hitPos = blockHitResult.getPos();
                 double spawnX = hitPos.x;
                 double spawnY = hitPos.y + 0.1;

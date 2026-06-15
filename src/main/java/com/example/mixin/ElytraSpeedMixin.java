@@ -42,7 +42,7 @@ public abstract class ElytraSpeedMixin {
         }
     }
 
-    @org.spongepowered.asm.mixin.injection.Inject(method = "damage", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "damage", at = @At("HEAD"), cancellable = true)
     public void blockFireworkdamage(ServerWorld world, DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         if (source.isOf(net.minecraft.entity.damage.DamageTypes.FIREWORKS)) {
             cir.setReturnValue(false);

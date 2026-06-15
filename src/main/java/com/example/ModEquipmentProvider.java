@@ -29,15 +29,17 @@ public class ModEquipmentProvider implements DataProvider {
     }
 
     private void configure(Map<RegistryKey<EquipmentAsset>, EquipmentModel> equipmentAssets) {
-        RegistryKey<EquipmentAsset> assetKey = RegistryKey.of(
-            EquipmentAssetKeys.REGISTRY_KEY,
-            Identifier.of(FeatheryElytra.MOD_ID, "feathery_elytra")
-        );
+        addWingModel(equipmentAssets, "feathery_elytra");
+        addWingModel(equipmentAssets, "advanced_feathery_elytra");
+    }
+
+    private void addWingModel(Map<RegistryKey<EquipmentAsset>, EquipmentModel> equipmentAssets, String name) {
+        RegistryKey<EquipmentAsset> assetKey = RegistryKey.of(EquipmentAssetKeys.REGISTRY_KEY, Identifier.of(FeatheryElytra.MOD_ID, name));
 
         EquipmentModel model = EquipmentModel.builder()
             .addLayers(
                 EquipmentModel.LayerType.WINGS,
-                new EquipmentModel.Layer(Identifier.of(FeatheryElytra.MOD_ID, "feathery_elytra"))
+                new EquipmentModel.Layer(Identifier.of(FeatheryElytra.MOD_ID, name))
             )
             .build();
 

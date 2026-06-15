@@ -12,5 +12,6 @@ public class FeatheryElytraDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModEquipmentProvider::new);
 		pack.addProvider(ModRecipeProvider::new);
 		pack.addProvider(ModItemTagProvider::new);
+		pack.addProvider(ModLanguageProvider::new);
 	}
 }

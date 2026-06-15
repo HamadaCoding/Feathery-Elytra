@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "EBE",
+    "EBE"
+  ],
+  "key": {
+    "E": "feathery-elytra:end_feather",
+    "B": "minecraft:breeze_rod"
+  },
+  "result": {
+    "id": "feathery-elytra:advanced_feathery_elytra",
+    "count": 1
+  }
+}

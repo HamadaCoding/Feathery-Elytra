@@ -1,0 +1,37 @@
+{
+  "parent": "feathery-elytra:root",
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:end_feather"
+    },
+    "title": {
+      "text": "Immortal Chicken Being?"
+    },
+    "description": {
+      "text": "An End Feather? That is AMAZING!"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "feathery-elytra:end_feather"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_item"
+    ]
+  ]
+}

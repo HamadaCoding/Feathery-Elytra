@@ -15,6 +15,7 @@ public class FeatheryElytra implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModItems.registerModItems();
+		ModLootTableModifiers.registerLootTableModifiers();
 		LOGGER.info("Hello Fabric world!");
 	}
 }

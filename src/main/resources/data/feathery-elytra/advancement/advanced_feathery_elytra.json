@@ -1,0 +1,37 @@
+{
+  "parent": "feathery-elytra:end_feather",
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:advanced_feathery_elytra"
+    },
+    "title": {
+      "text": "Y-You Became...An Angel!!"
+    },
+    "description": {
+      "text": "I Wonder What Can This Wings Do."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "feathery-elytra:advanced_feathery_elytra"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_item"
+    ]
+  ]
+}
