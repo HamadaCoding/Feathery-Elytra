@@ -31,47 +31,49 @@ public class ChargedFireworkGliderMixin {
             return;
         }
 
-        Vec3d cameraPos = user.getCameraPosVec(1.0F);
-        Vec3d rotation = user.getRotationVec(1.0F);
-        Vec3d endPos = cameraPos.add(rotation.x * 5.0, rotation.y * 5.0, rotation.z * 5.0);
-
-        BlockHitResult blockHitResult = world.raycast(new RaycastContext(
-            cameraPos, endPos,
-            RaycastContext.ShapeType.OUTLINE,
-            RaycastContext.FluidHandling.NONE,
-            user
-        ));
-
-        if (blockHitResult.getType() != HitResult.Type.BLOCK) {
-            cir.setReturnValue(ActionResult.PASS);
-            return;
-        }
-
-        if (world instanceof ServerWorld serverWorld) {
-            if (user.isGliding()) {
+        if (user.isGliding()) {
+            if (world instanceof ServerWorld serverWorld) {
                 if (user.detachAllHeldLeashes(null)) {
                     world.playSoundFromEntity(null, user, SoundEvents.ITEM_LEAD_BREAK, SoundCategory.NEUTRAL, 1.0F, 1.0F);
                 }
                 ProjectileEntity.spawn(new FireworkRocketEntity(world, itemStack, user), serverWorld, itemStack);
+                itemStack.decrementUnlessCreative(1, user);
+                user.incrementStat(Stats.USED.getOrCreateStat(ModItems.CHARGED_FIREWORK_ROCKET));
             }
-            else {
+            cir.setReturnValue(ActionResult.SUCCESS);
+        } else {
+            Vec3d cameraPos = user.getCameraPosVec(1.0F);
+            Vec3d rotation = user.getRotationVec(1.0F);
+            Vec3d endPos = cameraPos.add(rotation.x * 5.0, rotation.y * 5.0, rotation.z * 5.0);
+
+            BlockHitResult blockHitResult = world.raycast(new RaycastContext(
+                    cameraPos, endPos,
+                    RaycastContext.ShapeType.OUTLINE,
+                    RaycastContext.FluidHandling.NONE,
+                    user
+            ));
+
+            if (blockHitResult.getType() != HitResult.Type.BLOCK) {
+                cir.setReturnValue(ActionResult.FAIL);
+                return;
+            }
+
+            if (world instanceof ServerWorld serverWorld) {
                 Vec3d hitPos = blockHitResult.getPos();
                 double spawnX = hitPos.x;
                 double spawnY = hitPos.y + 0.1;
                 double spawnZ = hitPos.z;
 
                 FireworkRocketEntity fireworkRocketEntity = new FireworkRocketEntity(world, spawnX, spawnY, spawnZ, itemStack);
-
                 fireworkRocketEntity.setVelocity(0.0, 0.6, 0.0);
 
                 serverWorld.spawnEntity(fireworkRocketEntity);
                 world.playSoundFromEntity(null, user, SoundEvents.ENTITY_FIREWORK_ROCKET_LAUNCH, SoundCategory.PLAYERS, 1.0F, 1.0F);
+
+                itemStack.decrementUnlessCreative(1, user);
+                user.incrementStat(Stats.USED.getOrCreateStat(ModItems.CHARGED_FIREWORK_ROCKET));
             }
-
-            itemStack.decrementUnlessCreative(1, user);
-            user.incrementStat(Stats.USED.getOrCreateStat(ModItems.CHARGED_FIREWORK_ROCKET));
+            cir.setReturnValue(ActionResult.SUCCESS);
         }
-
-        cir.setReturnValue(ActionResult.SUCCESS);
     }
 }

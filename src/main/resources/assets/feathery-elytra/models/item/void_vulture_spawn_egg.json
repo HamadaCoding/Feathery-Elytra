@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "feathery-elytra:item/void_vulture_spawn_egg"
+  }
+}

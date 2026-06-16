@@ -16,7 +16,7 @@ public class ModLootTableModifiers {
             if (EntityType.SHULKER.getLootTableKey().equals(Optional.of(key))) {
                 tableBuilder.pool(LootPool.builder()
                     .rolls(ConstantLootNumberProvider.create(1.0F))
-                    .conditionally(RandomChanceLootCondition.builder(0.2F))
+                    .conditionally(RandomChanceLootCondition.builder(0.01F))
                     .with(ItemEntry.builder(ModItems.END_FEATHER)));
             }
         });

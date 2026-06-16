@@ -2,5 +2,11 @@
   "item.feathery-elytra.advanced_feathery_elytra": "Advanced Feathery Elytra",
   "item.feathery-elytra.feathery_elytra": "Feathery Elytra",
   "item.feathery-elytra.charged_firework_rocket": "Charged Firework Rocket",
-  "item.feathery-elytra.end_feather": "End Feather"
+  "item.feathery-elytra.aero_shock_core": "Aero-Shock Core",
+  "item.feathery-elytra.copper_gear": "Copper Gear",
+  "item.feathery-elytra.iron_rod": "Iron Rod",
+  "item.feathery-elytra.pulse_crystal": "Pulse Crystal",
+  "item.feathery-elytra.void_vulture_spawn_egg": "Void Vulture Spawn Egg",
+  "item.feathery-elytra.end_feather": "End Feather",
+  "entity.feathery-elytra.void_vulture": "Void Vulture"
 }

@@ -18,6 +18,9 @@
 		"main": [
 			"com.example.FeatheryElytra"
 		],
+		"client": [
+			"com.example.FeatheryElytra"
+		],
 		"fabric-datagen": [
 			"com.example.FeatheryElytraDataGenerator"
 		]
