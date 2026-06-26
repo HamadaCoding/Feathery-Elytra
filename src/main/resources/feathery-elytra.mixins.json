@@ -5,6 +5,14 @@
   "mixins": [
     "AeroShockCoreMixin",
     "ChargedFireworkGliderMixin",
+    "EchoingGroveDarknessMixin",
+    "EchoingGroveElytraQuirkMixin",
+    "EchoingGroveFireworkRocketEntityMixin",
+    "EchoingGroveSculkSensorBlockMixin",
+    "EchoingGroveSculkShriekerBlockEntityMixin",
+    "EchoingGroveVibrationCallbackMixin",
+    "EchoingGroveVibrationListenerMixin",
+    "EchoingGroveWardenEntityMixin",
     "ElytraSpeedMixin",
     "ExampleMixin"
   ],

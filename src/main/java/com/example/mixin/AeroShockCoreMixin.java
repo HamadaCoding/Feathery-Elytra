@@ -1,12 +1,17 @@
 package com.example.mixin;
 
 import com.example.items.ModItems;
+//import com.example.network.AeroShockAnimationPayload;
+import com.example.util.EchoingGroveStealth;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
@@ -40,6 +45,15 @@ public class AeroShockCoreMixin {
                 cir.setReturnValue(false);
 
                 float shockwaveRadius = Math.min(3.0f + (amount / 4.0f), 7.0f);
+                if (EchoingGroveStealth.isWearingEchoingGroveElytra(player)) {
+                    EchoingGroveStealth.silenceZone(world, player.getBlockPos(), shockwaveRadius + 2.0, 8L);
+                }
+
+//                AeroShockAnimationPayload payload = new AeroShockAnimationPayload(player.getId());
+//                ServerPlayNetworking.send((ServerPlayerEntity) player, payload);
+//                for (ServerPlayerEntity trackingPlayer : PlayerLookup.tracking(player)) {
+//                    ServerPlayNetworking.send(trackingPlayer, payload);
+//                }
 
                 world.spawnParticles(ParticleTypes.EXPLOSION_EMITTER, player.getX(), player.getY(), player.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
                 world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_WIND_CHARGE_THROW, SoundCategory.PLAYERS, 2.0F, 0.5F);
@@ -62,6 +76,8 @@ public class AeroShockCoreMixin {
                     double dZ = target.getZ() - player.getZ();
                     target.takeKnockback(1.5, -dX, -dZ);
                 }
+
+                if (player.isCreative()) return;
 
                 coreStack.damage(1, (ServerWorld) world, null, item -> {
                     player.playSound(SoundEvents.ITEM_LEAD_BREAK, 1.0f, 1.0f);

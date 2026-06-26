@@ -1,0 +1,37 @@
+{
+  "parent": "feathery-elytra:rod",
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:spore_shard"
+    },
+    "title": {
+      "text": "One Touch And It's Over!"
+    },
+    "description": {
+      "text": "Ok Now We Have The True Poison."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "feathery-elytra:spore_shard"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_item"
+    ]
+  ]
+}

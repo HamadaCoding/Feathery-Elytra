@@ -1,4 +1,5 @@
 {
+  "item.feathery-elytra.echoing_grove_elytra": "Echoing Grove Elytra",
   "item.feathery-elytra.advanced_feathery_elytra": "Advanced Feathery Elytra",
   "item.feathery-elytra.feathery_elytra": "Feathery Elytra",
   "item.feathery-elytra.charged_firework_rocket": "Charged Firework Rocket",
@@ -7,6 +8,14 @@
   "item.feathery-elytra.iron_rod": "Iron Rod",
   "item.feathery-elytra.pulse_crystal": "Pulse Crystal",
   "item.feathery-elytra.void_vulture_spawn_egg": "Void Vulture Spawn Egg",
+  "entity.feathery-elytra.void_vulture": "Void Vulture",
   "item.feathery-elytra.end_feather": "End Feather",
-  "entity.feathery-elytra.void_vulture": "Void Vulture"
+  "item.feathery-elytra.blank_feather": "Blank Feather",
+  "item.feathery-elytra.vibrating_feather": "Vibrating Feather",
+  "item.feathery-elytra.spore_shard": "Spore Shard",
+  "item.feathery-elytra.rod": "Rod",
+  "item.feathery-elytra.rooted_rod": "Rooted Rod",
+  "item.feathery-elytra.sculk_tendril": "Sculk Tendril",
+  "key.category.feathery-elytra.quirks": "Feathery Elytra",
+  "key.feathery-elytra.elytra_quirk": "Elytra Quirk"
 }

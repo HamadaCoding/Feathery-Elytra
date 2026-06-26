@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "feathery-elytra:blank_feather",
+    "feathery-elytra:spore_shard",
+    "feathery-elytra:sculk_tendril"
+  ],
+  "result": {
+    "id": "feathery-elytra:vibrating_feather",
+    "count": 1
+  }
+}

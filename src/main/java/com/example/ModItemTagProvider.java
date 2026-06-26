@@ -1,5 +1,6 @@
 package com.example;
 
+import com.example.items.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.item.Items;
@@ -14,7 +15,9 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
     @Override
     protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
-        valueLookupBuilder(ModItemTags.ELYTRA_REPAIRABLE).add(Items.FEATHER);
+        valueLookupBuilder(ModItemTags.ECHOING_GROVE_ELYTRA_REPAIRABLE).add(ModItems.VIBRATING_FEATHER);
+        valueLookupBuilder(ModItemTags.ADVANCED_FEATHERY_ELYTRA_REPAIRABLE).add(ModItems.END_FEATHER);
+        valueLookupBuilder(ModItemTags.FEATHERY_ELYTRA_REPAIRABLE).add(Items.FEATHER);
     }
 
     @Override

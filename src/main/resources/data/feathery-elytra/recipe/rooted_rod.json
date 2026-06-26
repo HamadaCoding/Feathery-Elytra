@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " SR",
+    "SRS",
+    "RS "
+  ],
+  "key": {
+    "R": "feathery-elytra:rod",
+    "S": "feathery-elytra:spore_shard"
+  },
+  "result": {
+    "id": "feathery-elytra:rooted_rod",
+    "count": 1
+  }
+}

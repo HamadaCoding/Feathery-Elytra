@@ -1,0 +1,37 @@
+{
+  "parent": "feathery-elytra:spore_shard",
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:rooted_rod"
+    },
+    "title": {
+      "text": "Yukky, Rooted Stuff"
+    },
+    "description": {
+      "text": "Throw This Thing Away It's NOT Useful!"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "feathery-elytra:rooted_rod"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_item"
+    ]
+  ]
+}

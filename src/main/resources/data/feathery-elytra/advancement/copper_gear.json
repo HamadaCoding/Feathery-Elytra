@@ -1,0 +1,37 @@
+{
+  "parent": "feathery-elytra:iron_rod",
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:copper_gear"
+    },
+    "title": {
+      "text": "A Gear For What?"
+    },
+    "description": {
+      "text": "We're Getting Into Something Out Of The World!"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "feathery-elytra:copper_gear"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_item"
+    ]
+  ]
+}

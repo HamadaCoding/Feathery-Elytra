@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "combat",
+  "pattern": [
+    "FRF",
+    "FRF"
+  ],
+  "key": {
+    "F": "feathery-elytra:vibrating_feather",
+    "R": "feathery-elytra:rooted_rod"
+  },
+  "result": {
+    "id": "feathery-elytra:echoing_grove_elytra",
+    "count": 1
+  }
+}

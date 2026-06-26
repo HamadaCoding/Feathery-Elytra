@@ -1,6 +1,7 @@
 package com.example.mixin;
 
 import com.example.items.ModItems;
+import com.example.util.EchoingGroveStealth;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.FireworkRocketEntity;
 import net.minecraft.entity.projectile.ProjectileEntity;
@@ -64,11 +65,13 @@ public class ChargedFireworkGliderMixin {
                 double spawnY = hitPos.y + 0.1;
                 double spawnZ = hitPos.z;
 
-                FireworkRocketEntity fireworkRocketEntity = new FireworkRocketEntity(world, spawnX, spawnY, spawnZ, itemStack);
+                FireworkRocketEntity fireworkRocketEntity = new FireworkRocketEntity(world, user, spawnX, spawnY, spawnZ, itemStack);
                 fireworkRocketEntity.setVelocity(0.0, 0.6, 0.0);
 
                 serverWorld.spawnEntity(fireworkRocketEntity);
-                world.playSoundFromEntity(null, user, SoundEvents.ENTITY_FIREWORK_ROCKET_LAUNCH, SoundCategory.PLAYERS, 1.0F, 1.0F);
+                if (!EchoingGroveStealth.isWearingEchoingGroveElytra(user)) {
+                    world.playSoundFromEntity(null, user, SoundEvents.ENTITY_FIREWORK_ROCKET_LAUNCH, SoundCategory.PLAYERS, 1.0F, 1.0F);
+                }
 
                 itemStack.decrementUnlessCreative(1, user);
                 user.incrementStat(Stats.USED.getOrCreateStat(ModItems.CHARGED_FIREWORK_ROCKET));

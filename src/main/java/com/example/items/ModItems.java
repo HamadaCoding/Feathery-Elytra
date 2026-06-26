@@ -2,16 +2,13 @@ package com.example.items;
 
 import com.example.FeatheryElytra;
 import com.example.ModItemTags;
-import com.example.entities.ModEntities;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.EquippableComponent;
 import net.minecraft.component.type.FireworkExplosionComponent;
 import net.minecraft.component.type.FireworksComponent;
 import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.item.SpawnEggItem;
+import net.minecraft.item.*;
 import net.minecraft.item.equipment.EquipmentAsset;
 import net.minecraft.item.equipment.EquipmentAssetKeys;
 import net.minecraft.registry.Registries;
@@ -24,9 +21,9 @@ import net.minecraft.util.Unit;
 
 public class ModItems {
 
-    public static final RegistryKey<EquipmentAsset> FEATHERY_ELYTRA_ASSET_KEY = RegistryKey.of(
+    public static final RegistryKey<EquipmentAsset> ECHOING_GROVE_ELYTRA_ASSET_KEY = RegistryKey.of(
         EquipmentAssetKeys.REGISTRY_KEY,
-        Identifier.of(FeatheryElytra.MOD_ID, "feathery_elytra")
+        Identifier.of(FeatheryElytra.MOD_ID, "echoing_grove_elytra")
     );
 
     public static final RegistryKey<EquipmentAsset> ADVANCED_FEATHERY_ELYTRA_ASSET_KEY = RegistryKey.of(
@@ -34,10 +31,31 @@ public class ModItems {
         Identifier.of(FeatheryElytra.MOD_ID, "advanced_feathery_elytra")
     );
 
+    public static final RegistryKey<EquipmentAsset> FEATHERY_ELYTRA_ASSET_KEY = RegistryKey.of(
+        EquipmentAssetKeys.REGISTRY_KEY,
+        Identifier.of(FeatheryElytra.MOD_ID, "feathery_elytra")
+    );
+
+    public static final Item ECHOING_GROVE_ELYTRA = registerItem("echoing_grove_elytra",
+        new Item(new Item.Settings()
+            .maxCount(1)
+            .maxDamage(700)
+            .component(DataComponentTypes.EQUIPPABLE, EquippableComponent.builder(EquipmentSlot.CHEST)
+                .equipSound(SoundEvents.ITEM_ARMOR_EQUIP_ELYTRA)
+                .model(ECHOING_GROVE_ELYTRA_ASSET_KEY)
+                .damageOnHurt(false)
+                .build()
+            )
+            .component(DataComponentTypes.GLIDER, Unit.INSTANCE)
+            .repairable(ModItemTags.ECHOING_GROVE_ELYTRA_REPAIRABLE)
+            .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "echoing_grove_elytra")))
+        )
+    );
+
     public static final Item ADVANCED_FEATHERY_ELYTRA = registerItem("advanced_feathery_elytra",
         new Item(new Item.Settings()
             .maxCount(1)
-            .maxDamage(1000)
+            .maxDamage(600)
             .component(DataComponentTypes.EQUIPPABLE, EquippableComponent.builder(EquipmentSlot.CHEST)
                 .equipSound(SoundEvents.ITEM_ARMOR_EQUIP_ELYTRA)
                 .model(ADVANCED_FEATHERY_ELYTRA_ASSET_KEY)
@@ -45,7 +63,7 @@ public class ModItems {
                 .build()
             )
             .component(DataComponentTypes.GLIDER, Unit.INSTANCE)
-            .repairable(ModItemTags.ADVANCED_ELYTRA_REPAIRABLE)
+            .repairable(ModItemTags.ADVANCED_FEATHERY_ELYTRA_REPAIRABLE)
             .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "advanced_feathery_elytra")))
         )
     );
@@ -61,7 +79,7 @@ public class ModItems {
                 .build()
             )
             .component(DataComponentTypes.GLIDER, Unit.INSTANCE)
-            .repairable(ModItemTags.ELYTRA_REPAIRABLE)
+            .repairable(ModItemTags.FEATHERY_ELYTRA_REPAIRABLE)
             .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "feathery_elytra")))
         )
     );
@@ -128,12 +146,55 @@ public class ModItems {
         )
     );
 
+    public static final Item BLANK_FEATHER = registerItem("blank_feather",
+        new Item(new Item.Settings()
+            .maxCount(64)
+            .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "blank_feather")))
+        )
+    );
+
+    public static final Item VIBRATING_FEATHER = registerItem("vibrating_feather",
+        new Item(new Item.Settings()
+            .maxCount(64)
+            .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "vibrating_feather")))
+        )
+    );
+
+    public static final Item SPORE_SHARD = registerItem("spore_shard",
+        new Item(new Item.Settings()
+            .maxCount(64)
+            .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "spore_shard")))
+        )
+    );
+
+    public static final Item ROD = registerItem("rod",
+        new Item(new Item.Settings()
+            .maxCount(64)
+            .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "rod")))
+        )
+    );
+
+    public static final Item ROOTED_ROD = registerItem("rooted_rod",
+        new Item(new Item.Settings()
+            .maxCount(64)
+            .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "rooted_rod")))
+        )
+    );
+
+    public static final Item SCULK_TENDRIL = registerItem("sculk_tendril",
+        new Item(new Item.Settings()
+            .maxCount(64)
+            .registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "sculk_tendril")))
+        )
+    );
+
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of(FeatheryElytra.MOD_ID, name), item);
     }
 
     public static void registerModItems() {
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> {
+            entries.add(ECHOING_GROVE_ELYTRA);
             entries.add(ADVANCED_FEATHERY_ELYTRA);
             entries.add(FEATHERY_ELYTRA);
             entries.add(CHARGED_FIREWORK_ROCKET);
@@ -143,6 +204,12 @@ public class ModItems {
             entries.add(PULSE_CRYSTAL);
             entries.add(VOID_VULTURE_SPAWN_EGG);
             entries.add(END_FEATHER);
+            entries.add(BLANK_FEATHER);
+            entries.add(VIBRATING_FEATHER);
+            entries.add(SPORE_SHARD);
+            entries.add(ROD);
+            entries.add(ROOTED_ROD);
+            entries.add(SCULK_TENDRIL);
         });
     }
 }

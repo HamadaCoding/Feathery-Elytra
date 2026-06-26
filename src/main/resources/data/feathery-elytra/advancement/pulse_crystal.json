@@ -1,0 +1,37 @@
+{
+  "parent": "feathery-elytra:copper_gear",
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:pulse_crystal"
+    },
+    "title": {
+      "text": "No Wonder This Vulture Is Strong"
+    },
+    "description": {
+      "text": "A Crystal To Power Machines!"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "feathery-elytra:pulse_crystal"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_item"
+    ]
+  ]
+}

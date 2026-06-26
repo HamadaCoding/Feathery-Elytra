@@ -1,0 +1,37 @@
+{
+  "parent": "feathery-elytra:vibrating_feather",
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:echoing_grove_elytra"
+    },
+    "title": {
+      "text": "Oh An Elytra With Quirk?"
+    },
+    "description": {
+      "text": "I Have The Power Of The Warden Now, Sonic Sonic Boom!"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "feathery-elytra:echoing_grove_elytra"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_item"
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "feathery-elytra:root",
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:rod"
+    },
+    "title": {
+      "text": "A Rod Road!"
+    },
+    "description": {
+      "text": "Make It Rooted Somehow To Make It Useful!"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "feathery-elytra:rod"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_item"
+    ]
+  ]
+}

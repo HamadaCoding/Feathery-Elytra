@@ -1,0 +1,37 @@
+{
+  "parent": "feathery-elytra:root",
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:iron_rod"
+    },
+    "title": {
+      "text": "This Could Be Tough"
+    },
+    "description": {
+      "text": "Merging It With Something Would Be Useful!"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "feathery-elytra:iron_rod"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_item"
+    ]
+  ]
+}

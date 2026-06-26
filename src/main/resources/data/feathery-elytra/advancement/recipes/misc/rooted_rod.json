@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_rod": {
+      "conditions": {
+        "items": [
+          {
+            "items": "feathery-elytra:rod"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spore_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "feathery-elytra:spore_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "feathery-elytra:rooted_rod"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_rod",
+      "has_spore_shard"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "feathery-elytra:rooted_rod"
+    ]
+  }
+}

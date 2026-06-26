@@ -26,27 +26,31 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             @Override
             public void generate() {
                 ShapedRecipeJsonBuilder.create(registries.getOrThrow(RegistryKeys.ITEM), RecipeCategory.COMBAT, ModItems.FEATHERY_ELYTRA)
-                        .pattern("FSF")
-                        .pattern("FSF")
-                        .input('F', Items.FEATHER)
-                        .input('S', Items.STICK)
-                        .criterion("has_feather", this.conditionsFromItem(Items.FEATHER))
-                        .offerTo(exporter);
+                    .pattern("FSF")
+                    .pattern("FSF")
+                    .input('F', Items.FEATHER)
+                    .input('S', Items.STICK)
+                    .criterion("has_feather", this.conditionsFromItem(Items.FEATHER))
+                    .criterion("has_stick", this.conditionsFromItem(Items.STICK))
+                    .offerTo(exporter);
 
                 ShapelessRecipeJsonBuilder.create(registries.getOrThrow(RegistryKeys.ITEM), RecipeCategory.MISC, ModItems.CHARGED_FIREWORK_ROCKET)
-                        .input(Items.FIREWORK_ROCKET)
-                        .input(Items.REDSTONE)
-                        .input(Items.GLOWSTONE_DUST)
-                        .criterion("has_firework_rocket", this.conditionsFromItem(Items.FIREWORK_ROCKET))
-                        .offerTo(exporter);
+                    .input(Items.FIREWORK_ROCKET)
+                    .input(Items.REDSTONE)
+                    .input(Items.GLOWSTONE_DUST)
+                    .criterion("has_firework_rocket", this.conditionsFromItem(Items.FIREWORK_ROCKET))
+                    .criterion("has_redstone", this.conditionsFromItem(Items.REDSTONE))
+                    .criterion("has_glowstone_dust", this.conditionsFromItem(Items.GLOWSTONE_DUST))
+                    .offerTo(exporter);
 
                 ShapedRecipeJsonBuilder.create(registries.getOrThrow(RegistryKeys.ITEM), RecipeCategory.COMBAT, ModItems.ADVANCED_FEATHERY_ELYTRA)
-                        .pattern("EBE")
-                        .pattern("EBE")
-                        .input('E', ModItems.END_FEATHER)
-                        .input('B', Items.BREEZE_ROD)
-                        .criterion("has_end_feather", this.conditionsFromItem(ModItems.END_FEATHER))
-                        .offerTo(exporter);
+                    .pattern("EBE")
+                    .pattern("EBE")
+                    .input('E', ModItems.END_FEATHER)
+                    .input('B', Items.BREEZE_ROD)
+                    .criterion("has_end_feather", this.conditionsFromItem(ModItems.END_FEATHER))
+                    .criterion("has_breeze_rod", this.conditionsFromItem(Items.BREEZE_ROD))
+                    .offerTo(exporter);
             }
         };
     }

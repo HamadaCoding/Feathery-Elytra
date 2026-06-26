@@ -1,0 +1,37 @@
+{
+  "parent": "feathery-elytra:pulse_crystal",
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:aero_shock_core"
+    },
+    "title": {
+      "text": "I'm IMMORTAL!!"
+    },
+    "description": {
+      "text": "You Can Neither Take Damage From Falling Nor Flying To Walls!"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "feathery-elytra:aero_shock_core"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_item"
+    ]
+  ]
+}

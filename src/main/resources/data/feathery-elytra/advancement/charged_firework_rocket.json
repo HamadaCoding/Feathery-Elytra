@@ -1,0 +1,37 @@
+{
+  "parent": "feathery-elytra:root",
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:charged_firework_rocket"
+    },
+    "title": {
+      "text": "Plane Flight Duration"
+    },
+    "description": {
+      "text": "Good Job Charging This Firework Rocket."
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "feathery-elytra:charged_firework_rocket"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_item"
+    ]
+  ]
+}

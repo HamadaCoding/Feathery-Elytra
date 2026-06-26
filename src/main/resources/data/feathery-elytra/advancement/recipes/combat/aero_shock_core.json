@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_copper_gear": {
+      "conditions": {
+        "items": [
+          {
+            "items": "feathery-elytra:copper_gear"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_iron_rod": {
+      "conditions": {
+        "items": [
+          {
+            "items": "feathery-elytra:iron_rod"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_pulse_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "feathery-elytra:pulse_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "feathery-elytra:aero_shock_core"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_copper_gear",
+      "has_iron_rod",
+      "has_pulse_crystal"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "feathery-elytra:aero_shock_core"
+    ]
+  }
+}

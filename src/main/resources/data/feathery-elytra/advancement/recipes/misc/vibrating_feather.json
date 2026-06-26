@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_blank_feather": {
+      "conditions": {
+        "items": [
+          {
+            "items": "feathery-elytra:blank_feather"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spore_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "feathery-elytra:spore_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sculk_tendril": {
+      "conditions": {
+        "items": [
+          {
+            "items": "feathery-elytra:sculk_tendril"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "feathery-elytra:vibrating_feather"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_blank_feather",
+      "has_spore_shard",
+      "has_sculk_tendril"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "feathery-elytra:vibrating_feather"
+    ]
+  }
+}

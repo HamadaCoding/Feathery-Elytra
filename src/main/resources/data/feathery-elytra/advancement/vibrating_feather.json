@@ -1,0 +1,37 @@
+{
+  "parent": "feathery-elytra:blank_feather",
+  "display": {
+    "icon": {
+      "id": "feathery-elytra:vibrating_feather"
+    },
+    "title": {
+      "text": "Turn Vibrations On!"
+    },
+    "description": {
+      "text": "It's Useful When You Want To Go Silent!"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "feathery-elytra:vibrating_feather"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "got_item"
+    ]
+  ]
+}
