@@ -108,29 +108,31 @@ public static final RegistryKey<EquipmentAsset> PYRE_WEAVER_ELYTRA_SHOCKED_ASSET
 				.repairable(ModItemTags.ECHOING_GROVE_ELYTRA_REPAIRABLE)
 				.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "echoing_grove_elytra"))),
 			ECHOING_GROVE_ELYTRA_WORN_ASSET_KEY,
-			ECHOING_GROVE_ELYTRA_BROKEN_ASSET_KEY
+			ECHOING_GROVE_ELYTRA_BROKEN_ASSET_KEY,
+			null
 		)
 	);
 
 	public static final Item PYRE_WEAVER_ELYTRA = registerItem("pyre_weaver_elytra",
-	new CustomElytraItem(
-		new Item.Settings()
-			.maxCount(1)
-			.maxDamage(800)
-			.component(DataComponentTypes.EQUIPPABLE, EquippableComponent.builder(EquipmentSlot.CHEST)
-				.equipSound(SoundEvents.ITEM_ARMOR_EQUIP_ELYTRA)
-				.model(PYRE_WEAVER_ELYTRA_WORN_ASSET_KEY)
-				.damageOnHurt(false)
-				.build()
-			)
-			.component(DataComponentTypes.GLIDER, Unit.INSTANCE)
-			.component(ModDataComponentTypes.SHOCKED, false)
-			.enchantable(18)
-			.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "pyre_weaver_elytra"))),
-		PYRE_WEAVER_ELYTRA_WORN_ASSET_KEY,
-		PYRE_WEAVER_ELYTRA_BROKEN_ASSET_KEY
-	)
-);
+		new CustomElytraItem(
+			new Item.Settings()
+				.maxCount(1)
+				.maxDamage(800)
+				.component(DataComponentTypes.EQUIPPABLE, EquippableComponent.builder(EquipmentSlot.CHEST)
+						.equipSound(SoundEvents.ITEM_ARMOR_EQUIP_ELYTRA)
+						.model(PYRE_WEAVER_ELYTRA_WORN_ASSET_KEY)
+						.damageOnHurt(false)
+						.build()
+				)
+				.component(DataComponentTypes.GLIDER, Unit.INSTANCE)
+				.component(ModDataComponentTypes.SHOCKED, false)
+				.enchantable(18)
+				.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "pyre_weaver_elytra"))),
+			PYRE_WEAVER_ELYTRA_WORN_ASSET_KEY,
+			PYRE_WEAVER_ELYTRA_BROKEN_ASSET_KEY,
+			PYRE_WEAVER_ELYTRA_SHOCKED_ASSET_KEY
+		)
+	);
 
 
 	public static final Item CHARGED_FIREWORK_ROCKET = registerItem("charged_firework_rocket",
