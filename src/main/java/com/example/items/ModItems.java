@@ -21,6 +21,16 @@ import net.minecraft.util.Unit;
 
 public class ModItems {
 
+	public static final RegistryKey<EquipmentAsset> FEATHERY_ELYTRA_ASSET_KEY = RegistryKey.of(
+		EquipmentAssetKeys.REGISTRY_KEY,
+		Identifier.of(FeatheryElytra.MOD_ID, "feathery_elytra")
+	);
+
+	public static final RegistryKey<EquipmentAsset> ADVANCED_FEATHERY_ELYTRA_ASSET_KEY = RegistryKey.of(
+		EquipmentAssetKeys.REGISTRY_KEY,
+		Identifier.of(FeatheryElytra.MOD_ID, "advanced_feathery_elytra")
+	);
+
 	public static final RegistryKey<EquipmentAsset> ECHOING_GROVE_ELYTRA_WORN_ASSET_KEY = RegistryKey.of(
 		EquipmentAssetKeys.REGISTRY_KEY,
 		Identifier.of(FeatheryElytra.MOD_ID, "echoing_grove_elytra_worn")
@@ -29,16 +39,6 @@ public class ModItems {
 	public static final RegistryKey<EquipmentAsset> ECHOING_GROVE_ELYTRA_BROKEN_ASSET_KEY = RegistryKey.of(
 		EquipmentAssetKeys.REGISTRY_KEY,
 		Identifier.of(FeatheryElytra.MOD_ID, "echoing_grove_elytra_broken")
-	);
-
-	public static final RegistryKey<EquipmentAsset> ADVANCED_FEATHERY_ELYTRA_ASSET_KEY = RegistryKey.of(
-		EquipmentAssetKeys.REGISTRY_KEY,
-		Identifier.of(FeatheryElytra.MOD_ID, "advanced_feathery_elytra")
-	);
-
-	public static final RegistryKey<EquipmentAsset> FEATHERY_ELYTRA_ASSET_KEY = RegistryKey.of(
-		EquipmentAssetKeys.REGISTRY_KEY,
-		Identifier.of(FeatheryElytra.MOD_ID, "feathery_elytra")
 	);
 
 	public static final Item ECHOING_GROVE_ELYTRA = registerItem("echoing_grove_elytra",
