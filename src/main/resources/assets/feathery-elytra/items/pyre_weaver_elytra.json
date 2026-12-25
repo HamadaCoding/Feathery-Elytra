@@ -1,0 +1,24 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:broken",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "feathery-elytra:item/pyre_weaver_elytra_broken"
+    },
+    "on_false": {
+      "type": "minecraft:condition",
+      "property": "minecraft:component",
+      "predicate": "feathery-elytra:shocked",
+      "value": true,
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "feathery-elytra:item/pyre_weaver_elytra_shocked"
+      },
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "feathery-elytra:item/pyre_weaver_elytra"
+      }
+    }
+  }
+}

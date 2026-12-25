@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "feathery-elytra:item/echoing_grove_elytra"
+    "layer0": "feathery-elytra:item/pyre_weaver_elytra"
   }
 }

@@ -11,28 +11,28 @@ import net.minecraft.world.World;
 
 public class VoidVultureSpawnEgg extends Item {
 
-    public VoidVultureSpawnEgg(Settings settings) {
-        super(settings);
-    }
+	public VoidVultureSpawnEgg(Settings settings) {
+		super(settings);
+	}
 
-    @Override
-    public ActionResult useOnBlock(ItemUsageContext context) {
-        World world = context.getWorld();
+	@Override
+	public ActionResult useOnBlock(ItemUsageContext context) {
+		World world = context.getWorld();
 
-        if (!world.isClient()) {
-            ServerWorld serverWorld = (ServerWorld) world;
-            BlockPos targetPos = context.getBlockPos().offset(context.getSide());
+		if (!world.isClient()) {
+			ServerWorld serverWorld = (ServerWorld) world;
+			BlockPos targetPos = context.getBlockPos().offset(context.getSide());
 
-            ModEntities.VOID_VULTURE.spawn(
-                    serverWorld,
-                    targetPos,
-                    SpawnReason.SPAWN_ITEM_USE
-            );
+			ModEntities.VOID_VULTURE.spawn(
+					serverWorld,
+					targetPos,
+					SpawnReason.SPAWN_ITEM_USE
+			);
 
-            if (context.getPlayer() != null && !context.getPlayer().getAbilities().creativeMode) {
-                context.getStack().decrement(1);
-            }
-        }
-        return ActionResult.SUCCESS;
-    }
+			if (context.getPlayer() != null && !context.getPlayer().getAbilities().creativeMode) {
+				context.getStack().decrement(1);
+			}
+		}
+		return ActionResult.SUCCESS;
+	}
 }

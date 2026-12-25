@@ -1,6 +1,7 @@
 package com.example;
 
 import com.example.entities.ModEntities;
+import com.example.items.ModDataComponentTypes;
 import com.example.items.ModItems;
 //import com.example.network.AeroShockAnimationPayload;
 import com.example.network.SonicSonicBoomPayload;
@@ -31,6 +32,7 @@ public class FeatheryElytra implements ModInitializer, ClientModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModDataComponentTypes.registerDataComponentTypes();
 		ModItems.registerModItems();
 		ModEntities.registerModEntities();
 		ModLootTableModifiers.registerLootTableModifiers();
