@@ -41,6 +41,57 @@ public class ModItems {
 		Identifier.of(FeatheryElytra.MOD_ID, "echoing_grove_elytra_broken")
 	);
 
+	public static final RegistryKey<EquipmentAsset> PYRE_WEAVER_ELYTRA_WORN_ASSET_KEY = RegistryKey.of(
+	EquipmentAssetKeys.REGISTRY_KEY,
+	Identifier.of(FeatheryElytra.MOD_ID, "pyre_weaver_elytra_worn")
+);
+
+public static final RegistryKey<EquipmentAsset> PYRE_WEAVER_ELYTRA_BROKEN_ASSET_KEY = RegistryKey.of(
+	EquipmentAssetKeys.REGISTRY_KEY,
+	Identifier.of(FeatheryElytra.MOD_ID, "pyre_weaver_elytra_broken")
+);
+
+public static final RegistryKey<EquipmentAsset> PYRE_WEAVER_ELYTRA_SHOCKED_ASSET_KEY = RegistryKey.of(
+	EquipmentAssetKeys.REGISTRY_KEY,
+	Identifier.of(FeatheryElytra.MOD_ID, "pyre_weaver_elytra_shocked")
+);
+
+	
+
+	
+
+	public static final Item FEATHERY_ELYTRA = registerItem("feathery_elytra",
+		new Item(new Item.Settings()
+			.maxCount(1)
+			.maxDamage(50)
+			.component(DataComponentTypes.EQUIPPABLE, EquippableComponent.builder(EquipmentSlot.CHEST)
+					.equipSound(SoundEvents.ITEM_ARMOR_EQUIP_ELYTRA)
+					.model(FEATHERY_ELYTRA_ASSET_KEY)
+					.damageOnHurt(false)
+					.build()
+			)
+			.component(DataComponentTypes.GLIDER, Unit.INSTANCE)
+			.repairable(ModItemTags.FEATHERY_ELYTRA_REPAIRABLE)
+			.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "feathery_elytra")))
+		)
+	);
+
+	public static final Item ADVANCED_FEATHERY_ELYTRA = registerItem("advanced_feathery_elytra",
+		new Item(new Item.Settings()
+			.maxCount(1)
+			.maxDamage(500)
+			.component(DataComponentTypes.EQUIPPABLE, EquippableComponent.builder(EquipmentSlot.CHEST)
+					.equipSound(SoundEvents.ITEM_ARMOR_EQUIP_ELYTRA)
+					.model(ADVANCED_FEATHERY_ELYTRA_ASSET_KEY)
+					.damageOnHurt(false)
+					.build()
+			)
+			.component(DataComponentTypes.GLIDER, Unit.INSTANCE)
+			.repairable(ModItemTags.ADVANCED_FEATHERY_ELYTRA_REPAIRABLE)
+			.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "advanced_feathery_elytra")))
+		)
+	);
+
 	public static final Item ECHOING_GROVE_ELYTRA = registerItem("echoing_grove_elytra",
 		new CustomElytraItem(
 			new Item.Settings()
@@ -61,37 +112,26 @@ public class ModItems {
 		)
 	);
 
-	public static final Item ADVANCED_FEATHERY_ELYTRA = registerItem("advanced_feathery_elytra",
-		new Item(new Item.Settings()
+	public static final Item PYRE_WEAVER_ELYTRA = registerItem("pyre_weaver_elytra",
+	new CustomElytraItem(
+		new Item.Settings()
 			.maxCount(1)
-			.maxDamage(500)
+			.maxDamage(800)
 			.component(DataComponentTypes.EQUIPPABLE, EquippableComponent.builder(EquipmentSlot.CHEST)
 				.equipSound(SoundEvents.ITEM_ARMOR_EQUIP_ELYTRA)
-				.model(ADVANCED_FEATHERY_ELYTRA_ASSET_KEY)
+				.model(PYRE_WEAVER_ELYTRA_WORN_ASSET_KEY)
 				.damageOnHurt(false)
 				.build()
 			)
 			.component(DataComponentTypes.GLIDER, Unit.INSTANCE)
-			.repairable(ModItemTags.ADVANCED_FEATHERY_ELYTRA_REPAIRABLE)
-			.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "advanced_feathery_elytra")))
-		)
-	);
+			.component(ModDataComponentTypes.SHOCKED, false)
+			.enchantable(18)
+			.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "pyre_weaver_elytra"))),
+		PYRE_WEAVER_ELYTRA_WORN_ASSET_KEY,
+		PYRE_WEAVER_ELYTRA_BROKEN_ASSET_KEY
+	)
+);
 
-	public static final Item FEATHERY_ELYTRA = registerItem("feathery_elytra",
-		new Item(new Item.Settings()
-			.maxCount(1)
-			.maxDamage(50)
-			.component(DataComponentTypes.EQUIPPABLE, EquippableComponent.builder(EquipmentSlot.CHEST)
-				.equipSound(SoundEvents.ITEM_ARMOR_EQUIP_ELYTRA)
-				.model(FEATHERY_ELYTRA_ASSET_KEY)
-				.damageOnHurt(false)
-				.build()
-			)
-			.component(DataComponentTypes.GLIDER, Unit.INSTANCE)
-			.repairable(ModItemTags.FEATHERY_ELYTRA_REPAIRABLE)
-			.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "feathery_elytra")))
-		)
-	);
 
 	public static final Item CHARGED_FIREWORK_ROCKET = registerItem("charged_firework_rocket",
 		new Item(new Item.Settings()
@@ -197,6 +237,49 @@ public class ModItems {
 		)
 	);
 
+	public static final Item OBSIDIAN_ROD = registerItem("obsidian_rod",
+		new Item(new Item.Settings()
+			.maxCount(64)
+			.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "obsidian_rod")))
+		)
+	);
+
+	public static final Item LAVA_INFUSED_CRYSTAL = registerItem("lava_infused_crystal",
+		new Item(new Item.Settings()
+			.maxCount(64)
+			.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "lava_infused_crystal")))
+		)
+	);
+
+	public static final Item BLAZING_FILAMENT_ROD = registerItem("blazing_filament_rod",
+		new Item(new Item.Settings()
+			.maxCount(64)
+			.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "blazing_filament_rod")))
+		)
+	);
+
+	public static final Item SULFUR_DUST = registerItem("sulfur_dust",
+		new Item(new Item.Settings()
+			.maxCount(64)
+			.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "sulfur_dust")))
+		)
+	);
+
+	public static final Item MAGMA_MEMBRANE = registerItem("magma_membrane",
+		new Item(new Item.Settings()
+			.maxCount(64)
+			.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "magma_membrane")))
+		)
+	);
+
+	public static final Item SCORCHED_ASH_FEATHER = registerItem("scorched_ash_feather",
+		new Item(new Item.Settings()
+			.maxCount(64)
+			.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "scorched_ash_feather")))
+		)
+	);
+
+	// Helper method to register items with the game registry
 	private static Item registerItem(String name, Item item) {
 		return Registry.register(Registries.ITEM, Identifier.of(FeatheryElytra.MOD_ID, name), item);
 	}
