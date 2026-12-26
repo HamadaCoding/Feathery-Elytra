@@ -1,0 +1,11 @@
+{
+  "type": "feathery-elytra:shocked_elytra_smelting",
+  "category": "combat",
+  "ingredient": "feathery-elytra:pyre_weaver_elytra_shocked",
+  "result": {
+    "id": "feathery-elytra:pyre_weaver_elytra",
+    "count": 1
+  },
+  "experience": 1.5,
+  "cookingtime": 200
+}

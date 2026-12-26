@@ -14,7 +14,7 @@
     "EchoingGroveVibrationListenerMixin",
     "EchoingGroveWardenEntityMixin",
     "ElytraSpeedMixin",
-    "ExampleMixin"
+    "PyreWeaverThermalMixin"
   ],
   "injectors": {
     "defaultRequire": 1

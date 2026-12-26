@@ -19,7 +19,7 @@
 			"com.example.FeatheryElytra"
 		],
 		"client": [
-			"com.example.FeatheryElytra"
+			"com.example.FeatheryElytraClient"
 		],
 		"fabric-datagen": [
 			"com.example.FeatheryElytraDataGenerator"

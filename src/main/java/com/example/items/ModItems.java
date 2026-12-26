@@ -2,6 +2,8 @@ package com.example.items;
 
 import com.example.FeatheryElytra;
 import com.example.ModItemTags;
+
+import it.unimi.dsi.fastutil.ints.IntList;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.EquippableComponent;
@@ -42,9 +44,9 @@ public class ModItems {
 	);
 
 	public static final RegistryKey<EquipmentAsset> PYRE_WEAVER_ELYTRA_WORN_ASSET_KEY = RegistryKey.of(
-	EquipmentAssetKeys.REGISTRY_KEY,
-	Identifier.of(FeatheryElytra.MOD_ID, "pyre_weaver_elytra_worn")
-);
+		EquipmentAssetKeys.REGISTRY_KEY,
+		Identifier.of(FeatheryElytra.MOD_ID, "pyre_weaver_elytra_worn")
+	);
 
 public static final RegistryKey<EquipmentAsset> PYRE_WEAVER_ELYTRA_BROKEN_ASSET_KEY = RegistryKey.of(
 	EquipmentAssetKeys.REGISTRY_KEY,
@@ -108,8 +110,7 @@ public static final RegistryKey<EquipmentAsset> PYRE_WEAVER_ELYTRA_SHOCKED_ASSET
 				.repairable(ModItemTags.ECHOING_GROVE_ELYTRA_REPAIRABLE)
 				.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "echoing_grove_elytra"))),
 			ECHOING_GROVE_ELYTRA_WORN_ASSET_KEY,
-			ECHOING_GROVE_ELYTRA_BROKEN_ASSET_KEY,
-			null
+			ECHOING_GROVE_ELYTRA_BROKEN_ASSET_KEY
 		)
 	);
 
@@ -125,12 +126,25 @@ public static final RegistryKey<EquipmentAsset> PYRE_WEAVER_ELYTRA_SHOCKED_ASSET
 						.build()
 				)
 				.component(DataComponentTypes.GLIDER, Unit.INSTANCE)
-				.component(ModDataComponentTypes.SHOCKED, false)
-				.enchantable(18)
+				.enchantable(25)
 				.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "pyre_weaver_elytra"))),
 			PYRE_WEAVER_ELYTRA_WORN_ASSET_KEY,
-			PYRE_WEAVER_ELYTRA_BROKEN_ASSET_KEY,
-			PYRE_WEAVER_ELYTRA_SHOCKED_ASSET_KEY
+			PYRE_WEAVER_ELYTRA_BROKEN_ASSET_KEY
+		)
+	);
+
+	public static final Item PYRE_WEAVER_ELYTRA_SHOCKED = registerItem("pyre_weaver_elytra_shocked",
+		new Item(
+			new Item.Settings()
+				.maxCount(1)
+				.maxDamage(800)
+				.component(DataComponentTypes.EQUIPPABLE, EquippableComponent.builder(EquipmentSlot.CHEST)
+					.equipSound(SoundEvents.ITEM_ARMOR_EQUIP_ELYTRA)
+					.model(PYRE_WEAVER_ELYTRA_SHOCKED_ASSET_KEY)
+					.damageOnHurt(false)
+					.build()
+				)
+				.registryKey(RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FeatheryElytra.MOD_ID, "pyre_weaver_elytra_shocked")))
 		)
 	);
 
@@ -143,8 +157,8 @@ public static final RegistryKey<EquipmentAsset> PYRE_WEAVER_ELYTRA_SHOCKED_ASSET
 				java.util.List.of(
 					new FireworkExplosionComponent(
 						FireworkExplosionComponent.Type.BURST,
-						it.unimi.dsi.fastutil.ints.IntList.of(16711680, 16755200),
-						it.unimi.dsi.fastutil.ints.IntList.of(16777215),
+						IntList.of(16711680, 16755200),
+						IntList.of(16777215),
 						true,
 						true
 					)
@@ -288,9 +302,10 @@ public static final RegistryKey<EquipmentAsset> PYRE_WEAVER_ELYTRA_SHOCKED_ASSET
 
 	public static void registerModItems() {
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(entries -> {
-			entries.add(ECHOING_GROVE_ELYTRA);
-			entries.add(ADVANCED_FEATHERY_ELYTRA);
 			entries.add(FEATHERY_ELYTRA);
+			entries.add(ADVANCED_FEATHERY_ELYTRA);
+			entries.add(ECHOING_GROVE_ELYTRA);
+			entries.add(PYRE_WEAVER_ELYTRA);
 			entries.add(CHARGED_FIREWORK_ROCKET);
 			entries.add(AERO_SHOCK_CORE);
 			entries.add(COPPER_GEAR);

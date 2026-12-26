@@ -1,7 +1,9 @@
 {
-  "item.feathery-elytra.echoing_grove_elytra": "Echoing Grove Elytra",
-  "item.feathery-elytra.advanced_feathery_elytra": "Advanced Feathery Elytra",
   "item.feathery-elytra.feathery_elytra": "Feathery Elytra",
+  "item.feathery-elytra.advanced_feathery_elytra": "Advanced Feathery Elytra",
+  "item.feathery-elytra.echoing_grove_elytra": "Echoing Grove Elytra",
+  "item.feathery-elytra.pyre_weaver_elytra": "Pyre Weaver Elytra",
+  "item.feathery-elytra.pyre_weaver_elytra_shocked": "Pyre Weaver Elytra (Shocked)",
   "item.feathery-elytra.charged_firework_rocket": "Charged Firework Rocket",
   "item.feathery-elytra.aero_shock_core": "Aero-Shock Core",
   "item.feathery-elytra.copper_gear": "Copper Gear",

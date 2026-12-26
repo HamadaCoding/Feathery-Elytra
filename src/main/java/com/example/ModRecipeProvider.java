@@ -1,18 +1,21 @@
 package com.example;
 
+import java.util.concurrent.CompletableFuture;
+
 import com.example.items.ModItems;
+
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.data.recipe.CookingRecipeJsonBuilder;
 import net.minecraft.data.recipe.RecipeExporter;
 import net.minecraft.data.recipe.RecipeGenerator;
 import net.minecraft.data.recipe.ShapedRecipeJsonBuilder;
 import net.minecraft.data.recipe.ShapelessRecipeJsonBuilder;
 import net.minecraft.item.Items;
+import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryWrapper;
-
-import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
 
@@ -51,9 +54,19 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 					.criterion("has_end_feather", this.conditionsFromItem(ModItems.END_FEATHER))
 					.criterion("has_breeze_rod", this.conditionsFromItem(Items.BREEZE_ROD))
 					.offerTo(exporter);
-			}
+
+				CookingRecipeJsonBuilder.createSmelting(
+					Ingredient.ofItems(ModItems.PYRE_WEAVER_ELYTRA_SHOCKED), 
+					RecipeCategory.COMBAT,
+					ModItems.PYRE_WEAVER_ELYTRA,
+					1.5f,
+					200
+				)
+					.criterion("has_pyre_weaver_elytra_shocked", this.conditionsFromItem(ModItems.PYRE_WEAVER_ELYTRA_SHOCKED))
+					.offerTo(exporter);
+			};
 		};
-	}
+	};
 
 	@Override
 	public String getName() {
