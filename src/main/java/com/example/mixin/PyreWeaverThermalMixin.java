@@ -7,12 +7,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.example.items.ModItems;
 
+import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.particle.ParticleTypes;
-import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
@@ -23,9 +22,8 @@ public class PyreWeaverThermalMixin {
   @Inject(method = "tick", at = @At("TAIL"))
   private void pyreWeaverElytra$thermalBuoyancy(CallbackInfo ci) {
     PlayerEntity player = (PlayerEntity) (Object) this;
-    if (player.getEntityWorld().isClient()) return;
 
-    if (player.getEntityWorld().getRegistryKey() != World.NETHER) return;
+    if (!player.getEntityWorld().getRegistryKey().equals(World.NETHER)) return;
 
     if (!player.isGliding()) return;
 
@@ -34,16 +32,15 @@ public class PyreWeaverThermalMixin {
 
     BlockPos.Mutable cursorPos = player.getBlockPos().mutableCopy();
     boolean overLava = false;
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < 30; i++) {
       cursorPos.move(0, -1, 0);
-      if (player.getEntityWorld().getBlockState(cursorPos).isOf(Blocks.LAVA)) {
+      BlockState state = player.getEntityWorld().getBlockState(cursorPos);
+      if (state.isOf(Blocks.LAVA)) {
         overLava = true;
         break;
       }
 
-      if (!player.getEntityWorld().getBlockState(cursorPos).isAir()) {
-        break;
-      }
+      if (!state.isAir()) break;
     }
 
     if (!overLava) return;
@@ -54,19 +51,10 @@ public class PyreWeaverThermalMixin {
       player.velocityDirty = true;
     }
 
-    if (player.age % 100 == 0 && chestStack.getDamage() > 0) {
-      chestStack.setDamage(chestStack.getDamage() - 1);
+    if (!player.getEntityWorld().isClient()) {
+      if (player.age % 50 == 0 && chestStack.getDamage() > 0) {
+        chestStack.setDamage(chestStack.getDamage() - 1);
+      }
     }
-
-    if (player.age % 4 == 0 && player.getEntityWorld() instanceof ServerWorld world) {
-      world.spawnParticles(ParticleTypes.SMOKE, player.getX(), player.getY() + 0.3, player.getZ(), 2, 0.15, 0.05, 0.15, 0.01);
-      world.spawnParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 0.2, player.getZ(), 1, 0.1, 0.02, 0.1, 0.01);
-    }
-    // English-only comments inside code per your style
-    System.out.println("[FeatheryElytra][Thermal] dim=" + player.getEntityWorld().getRegistryKey().getValue()
-    + " gliding=" + player.isGliding()
-    + " overLava=" + overLava
-    + " velY=" + player.getVelocity().y
-    + " dmg=" + chestStack.getDamage());
   }
 }
